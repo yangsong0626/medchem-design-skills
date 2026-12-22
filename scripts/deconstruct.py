@@ -9,7 +9,6 @@ from typing import Sequence
 
 try:
     from rdkit import Chem
-    from rdkit.Chem import BRICS
 except ImportError as exc:
     raise SystemExit("RDKit is required. Install with: pip install rdkit") from exc
 

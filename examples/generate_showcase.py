@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 from rdkit import Chem
-from rdkit.Chem import AllChem, Crippen, Descriptors, QED, rdFMCS, rdMolDescriptors
+from rdkit.Chem import AllChem, Crippen, QED, rdFMCS, rdMolDescriptors
 from rdkit.Chem.Draw import rdMolDraw2D
 
 REPO = Path(__file__).resolve().parent.parent
@@ -21,7 +21,6 @@ sys.path.insert(0, str(SCRIPTS))
 import atom_walk  # noqa: E402
 import bioisosteres  # noqa: E402
 import cyclize  # noqa: E402
-import deconstruct  # noqa: E402
 import fragment_replace  # noqa: E402
 import linker_design  # noqa: E402
 import ring_morph  # noqa: E402
@@ -86,7 +85,6 @@ def render_grid(
     hl_bond_colors: list[dict[int, tuple[float, float, float]]] = []
 
     accent = (0.93, 0.36, 0.34)  # Soft coral-crimson
-    parent_tint = (0.16, 0.56, 0.62)  # Subtle teal for parent label border
 
     for mol, label, ref_parent in entries:
         m = Chem.Mol(mol)
